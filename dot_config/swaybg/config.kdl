@@ -1,0 +1,3 @@
+
+// Background image
+spawn-at-startup "swaybg" "-m" "fill" "-i" "/home/anil/Pictures/wallpapers/william-warby-wwt99cy9jTk-unsplash.jpg"

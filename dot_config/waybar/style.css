@@ -1,0 +1,214 @@
+/* Kanagawa (wave) — waybar
+ * Drop in ~/.config/waybar/style.css
+ */
+
+@define-color sumiInk0   #16161d;
+@define-color sumiInk1   #1f1f28;
+@define-color sumiInk3   #363646;
+@define-color fujiWhite  #dcd7ba;
+@define-color fujiGray   #727169;
+@define-color crystalBlue #7e9cd8;
+@define-color waveAqua2  #7aa89f;
+@define-color springGreen #98bb6c;
+@define-color peachRed   #ff5d62;
+@define-color surimiOrange #ffa066;
+@define-color carpYellow #e6c384;
+@define-color oniViolet  #957fb8;
+
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+}
+
+window#waybar {
+  background: transparent;
+}
+
+window#waybar.hidden {
+  opacity: 0.2;
+}
+
+/* Flush to the top edge, curved bottom corners only,
+ * inset from the left/right screen edges. */
+.modules-left,
+.modules-center,
+.modules-right {
+  background: @sumiInk1;
+  border-radius: 0 0 14px 14px;
+  margin: 0;
+  padding: 0 8px;
+  border: 1px solid @sumiInk3;
+  border-top: none;
+}
+
+/* Leave the far ends of the screen empty */
+.modules-left {
+  margin-left: 60px;
+}
+
+.modules-right {
+  margin-right: 60px;
+}
+
+/* ── Workspaces ─────────────────────────── */
+
+#workspaces {
+  padding: 0 2px;
+}
+
+#workspaces button {
+  color: @fujiGray;
+  padding: 2px 9px;
+  margin: 4px 2px;
+  border-radius: 8px;
+  transition: all 200ms cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+
+#workspaces button:hover {
+  background: @sumiInk3;
+  color: @fujiWhite;
+}
+
+#workspaces button.active {
+  background: @crystalBlue;
+  color: @sumiInk0;
+  padding: 2px 16px;
+}
+
+#workspaces button.urgent {
+  background: @peachRed;
+  color: @sumiInk0;
+}
+
+/* ── Modules ────────────────────────────── */
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#temperature,
+#network,
+#pulseaudio,
+#backlight,
+#tray,
+#idle_inhibitor,
+#window {
+  color: @fujiWhite;
+  padding: 2px 12px;
+  margin: 4px 1px;
+  border-radius: 8px;
+}
+
+#clock {
+  color: @carpYellow;
+  font-weight: 600;
+}
+
+#window {
+  color: @fujiGray;
+  font-style: italic;
+}
+
+window#waybar.empty #window {
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+
+#cpu {
+  color: @springGreen;
+}
+#memory {
+  color: @oniViolet;
+}
+#temperature {
+  color: @waveAqua2;
+}
+#backlight {
+  color: @surimiOrange;
+}
+#network {
+  color: @crystalBlue;
+}
+#pulseaudio {
+  color: @waveAqua2;
+}
+
+#pulseaudio.muted {
+  color: @fujiGray;
+}
+
+#network.disconnected {
+  color: @peachRed;
+}
+
+#temperature.critical {
+  background: @peachRed;
+  color: @sumiInk0;
+}
+
+/* ── Battery ────────────────────────────── */
+
+#battery {
+  color: @springGreen;
+}
+
+#battery.warning:not(.charging) {
+  color: @carpYellow;
+}
+
+#battery.critical:not(.charging) {
+  background: @peachRed;
+  color: @sumiInk0;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+#battery.charging {
+  color: @waveAqua2;
+}
+
+@keyframes blink {
+  to {
+    background: transparent;
+    color: @peachRed;
+  }
+}
+
+/* ── Tray ───────────────────────────────── */
+
+#tray menu {
+  background: @sumiInk1;
+  color: @fujiWhite;
+  border: 1px solid @sumiInk3;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+#tray menuitem {
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+
+#tray menuitem:hover {
+  background: @sumiInk3;
+}
+
+#idle_inhibitor.activated {
+  color: @carpYellow;
+}
+
+tooltip {
+  background: @sumiInk1;
+  border: 1px solid @sumiInk3;
+  border-radius: 8px;
+}
+
+tooltip label {
+  color: @fujiWhite;
+  padding: 4px;
+}

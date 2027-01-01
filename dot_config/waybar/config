@@ -1,0 +1,98 @@
+{
+  //"output": "eDP-1", 
+  "layer": "overlay",
+  "exclusive": false,
+  "spacing": 5,
+  // "modules-left": [
+  //   "river/tags"
+  // ],
+  "modules-left": [
+    "niri/workspaces",
+    "sway/workspaces"
+  ],
+  // "modules-left": [
+  //   "hyprland/workspaces"
+  // ],
+  "modules-center": [
+    "clock"
+  ],
+  "modules-right": [
+    "temperature",
+    "cpu",
+    "battery",
+    "pulseaudio",
+    "tray"
+  ],
+  "clock": {
+    "format": "{:%I:%M %p}",
+    "format-alt": "{:%A, %B %d, %Y}", // Displays full date (e.g., Monday, September 25, 2025)
+    "tooltip-format": "<tt><small>{calendar}</small></tt>", // Shows a calendar in the tooltip
+    "calendar": {
+      "format": {
+        "months": "<span color='#ffead3'><b>{}</b></span>", // Customize month color in calendar
+        "today": "<span color='#ff6699'><b><u>{}</u></b></span>" // Customize today's date color in calendar
+      }
+    }
+  },
+  "battery": {
+    "bat": "BAT0",
+    "format": "{icon} {capacity} %",
+    "format-charging": "{icon} {capacity} % ",
+    "format-plugged": "{icon} {capacity} % ",
+    "format-alt": "{time}",
+    "format-icons": [
+      "  ",
+      "  ",
+      "  ",
+      "  ",
+      "  "
+    ]
+  },
+  "temperature": {
+    //"thermal-zone": 2,
+    // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+    "critical-threshold": 80,
+    // "format-critical": "{temperatureC}°C {icon}",
+    "format": "{temperatureC}°C {icon}",
+    "format-icons": [
+      " ",
+      " ",
+      " "
+    ]
+  },
+  "cpu": {
+    "format": "{usage}%  ",
+    "tooltip": false
+  },
+  //"network": {
+  //  "format-wifi": "{essid} ({signalStrength}%) ",
+  //  "format-ethernet": "{ifname}: {ipaddr}/{cidr}   ",
+  //  "format-disconnected": "Disconnected ⚠",
+  //  "tooltip-format": "{ifname} via {gwaddr}"
+  //},
+  "pulseaudio": {
+    // "scroll-step": 1, // %, can be a float
+    "format": "{volume}% {icon} {format_source}",
+    "format-bluetooth": "{volume}% {icon} {format_source}",
+    "format-bluetooth-muted": " {icon} {format_source}",
+    "format-muted": " {format_source}",
+    "format-source": "{volume}%  ",
+    "format-source-muted": " ",
+    "format-icons": {
+      "headphone": " ",
+      "hands-free": " ",
+      "headset": " ",
+      "phone": " ",
+      "portable": " ",
+      "car": "  ",
+      "default": [
+        " ",
+        " ",
+        " "
+      ]
+    }
+  },
+  "tray": {
+    "icon-size": 16
+  }
+}
