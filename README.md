@@ -2,8 +2,12 @@
 
 # dotfiles
 
-Personal configuration for my **Arch Linux + niri** desktop (Wayland). Managed with [chezmoi](https://www.chezmoi.io/).
-
+Minimalist configuration of my **Arch Linux + niri** desktop (Wayland). Managed with [chezmoi](https://www.chezmoi.io/).
+  - No border lines
+  - No focus ring
+  - Waybar on demand
+  - Minimal animation, minimal CPU/GPU usage
+  - Highly developer oriented
 
 ---
 
